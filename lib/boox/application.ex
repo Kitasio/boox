@@ -10,6 +10,7 @@ defmodule Boox.Application do
     children = [
       # Starts a worker by calling: Boox.Worker.start_link(arg)
       # {Boox.Worker, arg}
+      {Plug.Cowboy, scheme: :http, plug: Boox.Router, options: [port: 4001]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
