@@ -5,7 +5,14 @@ defmodule Boox.Controllers.Book do
 
   def call(conn, _opts) do
     books = Boox.Library.get_books()
+    html = generate_html(books)
 
+    conn
+    |> put_resp_content_type("text/html")
+    |> send_resp(200, html)
+  end
+
+  defp generate_html(books) do
     template = """
       <ul>
       <%= for book <- books do %>
@@ -19,10 +26,6 @@ defmodule Boox.Controllers.Book do
       </ul>
     """
 
-    html = EEx.eval_string(template, books: books)
-
-    conn
-    |> put_resp_content_type("text/html")
-    |> send_resp(200, html)
+    EEx.eval_string(template, books: books)
   end
 end
