@@ -78,4 +78,12 @@ defmodule Boox.Controllers.BookTest do
       assert match?({:ok, _}, UUID.info(id))
     end
   end
+
+  test "books has authors" do
+    conn = conn(:get, "/books") |> Router.call(@opts)
+    body = conn.resp_body
+
+    # Ensure there's at least one author tag
+    assert body =~ ~s(<span class="author">)
+  end
 end

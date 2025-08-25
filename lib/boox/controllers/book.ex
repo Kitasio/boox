@@ -1,8 +1,16 @@
 defmodule Boox.Library do
   def get_books do
     [
-      %{id: "550e8400-e29b-41d4-a716-446655440000", title: "The Hobbit"},
-      %{id: "550e8400-e29b-41d4-a716-446655440000", title: "Dune"}
+      %{
+        id: "550e8400-e29b-41d4-a716-446655440000",
+        title: "The Hobbit",
+        author: "J.R.R. Tolkien"
+      },
+      %{
+        id: "123e4567-e89b-12d3-a456-426614174000",
+        title: "Dune",
+        author: "Frank Herbert"
+      }
     ]
   end
 end
@@ -21,6 +29,7 @@ defmodule Boox.Controllers.Book do
         <li>
           <a href="/books/<%= book.id %>">
             <%= book.title %>
+            by <span class="author"><%= book.author %></span>
           </a>
         </li>
       <% end %>
