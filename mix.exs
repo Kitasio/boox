@@ -23,7 +23,8 @@ defmodule Boox.MixProject do
   defp deps do
     [
       {:plug_cowboy, "~> 2.7"},
-      {:uuid, "~> 1.1"}
+      {:uuid, "~> 1.1"},
+      {:mox, "~> 1.2.0", only: :test}
     ]
   end
 end

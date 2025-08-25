@@ -3,8 +3,30 @@ defmodule Boox.Controllers.BookTest do
   use ExUnit.Case, async: true
   import Plug.Test
   import Plug.Conn
+  import Mox
 
   @opts Router.init([])
+  @sample_response [
+    %{
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      title: "The Hobbit",
+      author: "J.R.R. Tolkien"
+    },
+    %{
+      id: "123e4567-e89b-12d3-a456-426614174000",
+      title: "Dune",
+      author: "Frank Herbert"
+    }
+  ]
+
+  setup :verify_on_exit!
+
+  setup do
+    Boox.MockLibrary
+    |> expect(:get_books, fn _opts -> @sample_response end)
+
+    :ok
+  end
 
   test "returns 200 status code" do
     conn = conn(:get, "/books") |> Router.call(@opts)
