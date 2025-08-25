@@ -19,9 +19,17 @@ defmodule Boox.Controllers.BookTest do
     assert get_resp_header(conn, "content-type") == ["text/html; charset=utf-8"]
   end
 
-  test "contains html" do
+  test "contains html unordered list" do
     conn = conn(:get, "/books") |> Router.call(@opts)
 
-    assert conn.resp_body =~ "<div>"
+    assert conn.resp_body =~ "<ul>"
+  end
+
+  test "has multiple books in the list" do
+    conn = conn(:get, "/books") |> Router.call(@opts)
+
+    body = conn.resp_body
+    list_items = String.split(body, "<li>")
+    assert length(list_items) > 2
   end
 end
