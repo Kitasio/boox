@@ -24,7 +24,8 @@ defmodule Boox.MixProject do
     [
       {:plug_cowboy, "~> 2.7"},
       {:uuid, "~> 1.1"},
-      {:mox, "~> 1.2.0", only: :test}
+      {:mox, "~> 1.2.0", only: :test},
+      {:websockex, "~> 0.4.3"}
     ]
   end
 end
