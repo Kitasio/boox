@@ -1,8 +1,8 @@
 defmodule Boox.Library do
   def get_books do
     [
-      %{title: "The Hobbit"},
-      %{title: "Dune"}
+      %{id: "550e8400-e29b-41d4-a716-446655440000", title: "The Hobbit"},
+      %{id: "550e8400-e29b-41d4-a716-446655440000", title: "Dune"}
     ]
   end
 end
@@ -18,7 +18,11 @@ defmodule Boox.Controllers.Book do
     template = """
       <ul>
       <%= for book <- books do %>
-        <li><%= book.title %></li>
+        <li>
+          <a href="/books/<%= book.id %>">
+            <%= book.title %>
+          </a>
+        </li>
       <% end %>
       </ul>
     """

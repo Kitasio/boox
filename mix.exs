@@ -22,7 +22,8 @@ defmodule Boox.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:plug_cowboy, "~> 2.7"}
+      {:plug_cowboy, "~> 2.7"},
+      {:uuid, "~> 1.1"}
     ]
   end
 end

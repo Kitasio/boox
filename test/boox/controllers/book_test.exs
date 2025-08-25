@@ -32,4 +32,50 @@ defmodule Boox.Controllers.BookTest do
     list_items = String.split(body, "<li>")
     assert length(list_items) > 2
   end
+
+  test "each book contains a link" do
+    conn = conn(:get, "/books") |> Router.call(@opts)
+
+    body = conn.resp_body
+    list_items = String.split(body, "<li>")
+    a_tags = String.split(body, "<a")
+
+    assert length(list_items) == length(a_tags)
+  end
+
+  test "book links to /books/:uuid" do
+    conn = conn(:get, "/books") |> Router.call(@opts)
+
+    hrefs =
+      conn.resp_body
+      |> String.split("<a href=\"")
+      |> tl()
+      |> Enum.map(&(String.split(&1, "\"") |> hd()))
+
+    assert length(hrefs) >= 2
+
+    for href <- hrefs do
+      path_parts = String.split(href, "/", trim: true)
+      assert ["books", uuid] = path_parts
+      assert String.length(uuid) > 0
+    end
+  end
+
+  test "book id is a valid UUID" do
+    conn = conn(:get, "/books") |> Router.call(@opts)
+
+    ids =
+      conn.resp_body
+      |> String.split("<a href=\"")
+      |> tl()
+      |> Enum.map(&(String.split(&1, "\"") |> hd()))
+      |> Enum.map(fn href ->
+        ["books", id] = String.split(href, "/", trim: true)
+        id
+      end)
+
+    for id <- ids do
+      assert match?({:ok, _}, UUID.info(id))
+    end
+  end
 end
